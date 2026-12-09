@@ -306,6 +306,32 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .thumbs .th button { position: absolute; top: 2px; right: 2px; border: 0; border-radius: 999px; width: 22px; height: 22px; line-height: 20px; padding: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
 .lb { position: fixed; inset: 0; z-index: 280; background: rgba(0,0,0,.82); display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
 .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+/* 검색(조회) 바 */
+.searchbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; padding: 12px 14px; margin: 0 0 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; }
+.searchbar .sb-f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.searchbar label { margin: 0; font-size: 0.8rem; }
+.searchbar input[type=text], .searchbar select { width: 150px; padding: 7px 10px; }
+.searchbar input[type=date], .searchbar input[type=month] { width: auto; padding: 7px 8px; }
+.searchbar .sb-range { display: flex; align-items: center; gap: 6px; }
+.searchbar .sb-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+/* 프로그램 일지 / 실적 */
+.ftable.pgt th { width: 84px; white-space: nowrap; }
+.ftable.pgt td input[type=time] { width: auto; min-width: 0; }
+.ftable.pgt .tm { display: flex; align-items: center; gap: 4px; justify-content: center; }
+.ftable.sch th { width: 176px; }
+.ftable.stf select { width: 100%; padding: 6px 2px; font-size: 0.85rem; }
+.pf-sum { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; font-weight: 700; }
+.pf-sum.ok { background: var(--accent-soft); color: var(--accent); }
+.pf-sum.bad { background: #fdecea; color: #c0392b; }
+.pf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.pf-chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--muted); }
+.pf-chip.ok { color: var(--accent); border-color: var(--accent); }
+.pf-chip.bad { color: #c0392b; border-color: #c0392b; background: #fdecea; font-weight: 700; }
+.pf-chip.cur { box-shadow: 0 0 0 2px var(--fg) inset; }
+.ftable tr.bad td { background: #fdecea; color: #c0392b; font-weight: 700; }
+.ftable td.badtxt { color: #c0392b; font-weight: 700; }
+.ftable td.oktxt { color: var(--accent); font-weight: 700; }
 .psub { margin: 0 0 8px; }
 .dw { display: inline-block; }
 
@@ -338,9 +364,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   #print-area.real .ntrow > :first-child { display: inline !important; width: auto; font-weight: 700; margin-right: 4px; padding: 0 !important; }
   #print-area.real .ntrow > :nth-child(2) { display: inline !important; padding: 0 !important; }
   #print-area.real .ftable.stf, #print-area.real .ftable.vis { table-layout: fixed; }
-  #print-area.real .ftable.stf th.grp { width: 11%; }
-  #print-area.real .ftable.stf th.c-name { width: 9%; }
-  #print-area.real .ftable.stf th.c-gb { width: 12%; }
+  #print-area.real .ftable.stf th.grp { width: 13%; }
+  #print-area.real .ftable.stf th.c-name { width: 12%; }
+  #print-area.real .ftable.sch th, #print-area.real .ftable.pgt th { width: 16%; }
+  #print-area.real .ftable.pgt { table-layout: fixed; }
+  #print-area.real tr.bad td { background: #fdecea !important; color: #c0392b !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #print-area.real .pf-sum { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #print-area.real .ftable.vis th[colspan] { width: 32%; }
   #print-area.real .pcell { padding: 3px; vertical-align: top; }
   #print-area.real .pcell img { display: block; width: 100%; max-height: 62mm; object-fit: contain; margin: 0 0 3px; }
@@ -387,6 +416,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .ftable.biz .ntlist { min-width: 150px; }
   .ntrow select { flex-basis: 5.2em; width: 5.2em; font-size: 0.7rem; }
   .ftable.hc { min-width: 0; }
+  .ftable.sch th { width: 80px; }
+  .ftable.pgt th { width: 60px; }
+  .searchbar { padding: 10px; gap: 8px 10px; }
+  .searchbar input[type=text], .searchbar select { width: 120px; }
   .ftable.hc th.diag { height: 28px; }
   .ftable.biz td.tot { min-width: 24px; }
   .ftable.stf th, .ftable.stat th, .ftable.vis th { white-space: nowrap; }
@@ -425,6 +458,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     <button role="tab" id="tab-vac" data-tab="vac" aria-selected="false">종사자 휴가계 현황</button>
     <button role="tab" id="tab-ops" data-tab="ops" aria-selected="false">운영일지</button>
     <button role="tab" id="tab-meeting" data-tab="meeting" aria-selected="false">교사회의일지</button>
+    <button role="tab" id="tab-prog" data-tab="prog" aria-selected="false">프로그램 일지</button>
+    <button role="tab" id="tab-perf" data-tab="perf" aria-selected="false">실적</button>
     <button role="tab" id="tab-manage" data-tab="manage" aria-selected="false">이용자·시트연동</button>
   </nav>
   <div class="status" id="status" role="status">
@@ -463,6 +498,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
           <button class="btn small" id="n-copyall">표로 복사</button>
         </div>
       </div>
+      <div id="sb-notes"></div>
       <div id="n-list"><div class="empty">아직 저장된 특이사항이 없어요. 보호자 상담이나 특이한 일이 있을 때 위에 기록해 보세요.</div></div>
     </div>
   </section>
@@ -487,6 +523,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     </div>
     <div class="panel">
       <div class="head"><h2>사용 내역</h2><select id="v-filter" style="width:auto" aria-label="종사자 선택"></select></div>
+      <div id="sb-vac"></div>
       <div id="v-list"></div>
     </div>
     <div class="panel noprint">
@@ -513,6 +550,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     </div>
     <div class="panel">
       <div class="head"><h2>저장된 운영일지</h2></div>
+      <div id="sb-ops"></div>
       <div id="o-list"><div class="empty">아직 저장된 운영일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.</div></div>
     </div>
   </section>
@@ -529,7 +567,39 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     </div>
     <div class="panel">
       <div class="head"><h2>저장된 교사회의일지</h2><button class="btn small" id="m-copyall">전체 표로 복사</button></div>
+      <div id="sb-meeting"></div>
       <div id="m-list"><div class="empty">아직 저장된 교사회의일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.</div></div>
+    </div>
+  </section>
+
+  <!-- 프로그램 일지 -->
+  <section id="sec-prog" hidden="">
+    <div class="panel">
+      <div class="head"><h2 id="pg-title">프로그램 일지 작성</h2></div>
+      <div id="pg-form"></div>
+      <div class="row">
+        <button class="btn primary" id="pg-save">프로그램 일지 저장</button>
+        <button class="btn" id="pg-cancel" hidden="">새 일지 작성</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>저장된 프로그램 일지</h2></div>
+      <div id="sb-prog"></div>
+      <div id="pg-list"><div class="empty">아직 저장된 프로그램 일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.</div></div>
+    </div>
+  </section>
+
+  <!-- 실적 -->
+  <section id="sec-perf" hidden="">
+    <div class="panel">
+      <div class="head"><h2>프로그램 실적</h2></div>
+      <p class="hint">운영일지에 적은 프로그램 횟수와 프로그램 일지 횟수가 같은지 달(月)별로 확인해요. 숫자가 다르면 빨간색으로 표시돼요.</p>
+      <div class="searchbar" id="pf-bar">
+        <div class="sb-f"><label for="pf-month">조회할 달</label><input type="month" id="pf-month"></div>
+        <div class="sb-btns"><button class="btn small primary" id="pf-go" type="button">조회</button></div>
+      </div>
+      <div class="pf-chips" id="pf-chips"></div>
+      <div id="pf-body"></div>
     </div>
   </section>
 
@@ -568,6 +638,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="row"><button class="btn primary" id="mu-add">이용자 추가</button></div>
       <p class="hint">이용자를 삭제해도 기존 일지·기록에는 "(삭제된 이용자)"로 남아요.</p>
       <ul class="list" id="mu-list" style="margin-top:14px"></ul>
+    </div>
+    <div class="panel">
+      <h2>프로그램 정보 입력</h2>
+      <p class="hint">프로그램 일지·실적에서 쓰는 프로그램 목록이에요. 이름은 <strong>주간운영일지 표의 프로그램 이름과 똑같이</strong> 골라서 등록해야 실적이 맞게 비교돼요.</p>
+      <div class="grid">
+        <div><label for="mp-name">프로그램 명 (운영일지 표와 같은 이름)</label><select id="mp-name"></select></div>
+        <div><label for="mp-staff">담당자</label><input type="text" id="mp-staff" placeholder="예: 정효원"></div>
+      </div>
+      <div class="row"><button class="btn primary" id="mp-add">프로그램 추가</button><button class="btn" id="mp-all">운영일지 프로그램 전체 한 번에 등록</button></div>
+      <ul class="list" id="mp-list" style="margin-top:14px"></ul>
     </div>
     <div class="panel">
       <h2>시트 스크립트 설치·교체 방법</h2>
@@ -613,9 +693,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   var LOCAL_KEY = 'ilji-workbench-sheets-cache-v1';
   var URL_KEY = 'ilji-workbench-gas-url';
   var PIN_KEY = 'ilji-workbench-gas-pin';
-  var COLS = ['users', 'notes', 'weeklylogs', 'meetings', 'vacstaff', 'vacrecs'];
-  var NEW_COLS = ['weeklylogs', 'meetings', 'vacstaff', 'vacrecs'];
-  var S = { users: [], programs: [], journals: [], notes: [], weeklylogs: [], meetings: [], vacstaff: [], vacrecs: [] };
+  var COLS = ['users', 'notes', 'weeklylogs', 'meetings', 'vacstaff', 'vacrecs', 'programs', 'proglogs'];
+  var NEW_COLS = ['weeklylogs', 'meetings', 'vacstaff', 'vacrecs', 'programs', 'proglogs'];
+  var S = { users: [], programs: [], proglogs: [], journals: [], notes: [], weeklylogs: [], meetings: [], vacstaff: [], vacrecs: [] };
   var sheetUrl = '';
   var sheetPin = '';
   var unlocked = false;
@@ -758,7 +838,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
   var vSheetOk = true;
   var DATE_KEYS = ['date', 'start', 'end', 'from', 'to'];
-  var ARR_KEYS = { notes: ['photos'], journals: ['perUser'], weeklylogs: ['rows', 'staff', 'visits', 'hc', 'vc', 'appr'], meetings: ['plans', 'signs', 'appr'] };
+  var ARR_KEYS = { notes: ['photos'], journals: ['perUser'], weeklylogs: ['rows', 'staff', 'visits', 'hc', 'vc', 'appr'], meetings: ['plans', 'signs', 'appr'], proglogs: ['appr'] };
   var ID_KEYS = ['id', 'programId', 'userId', 'sid'];
   function normDate(v) {
     if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v)) { var d = new Date(v); if (!isNaN(d.getTime())) return fmtD(d); }
@@ -772,7 +852,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = []; } }
       r[k] = Array.isArray(v) ? v : [];
     });
-    if ((col === 'weeklylogs' || col === 'meetings') && r.apprVals !== undefined) {
+    if ((col === 'weeklylogs' || col === 'meetings' || col === 'proglogs') && r.apprVals !== undefined) {
       var av = r.apprVals;
       if (typeof av === 'string') { try { av = JSON.parse(av); } catch (e) { av = {}; } }
       r.apprVals = (av && typeof av === 'object' && !Array.isArray(av)) ? av : {};
@@ -836,7 +916,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   function errHint(msg, ver) {
     msg = String(msg || '');
     if (/접속 암호/.test(msg)) msg += ' → 이 기기에 입력한 암호가 시트 스크립트의 암호와 달라요. [이용자·시트연동]에서 스크립트에 설정한 암호를 입력해 저장해 주세요';
-    else if (/unknown action/.test(msg)) msg += ' → 시트 스크립트가 예전 버전이에요. 새 버전(v10)으로 교체하고 "새 버전"으로 배포해 주세요 ([이용자·시트연동] 탭에 방법이 있어요)';
+    else if (/unknown col/.test(msg)) msg += ' → 시트 스크립트가 예전 버전이에요. 새 버전(v11)으로 교체하고 "새 버전"으로 배포해 주세요 ([이용자·시트연동] 탭에 방법이 있어요)';
+    else if (/unknown action/.test(msg)) msg += ' → 시트 스크립트가 예전 버전이에요. 새 버전(v11)으로 교체하고 "새 버전"으로 배포해 주세요 ([이용자·시트연동] 탭에 방법이 있어요)';
     else if (!ver) msg += ' → 아직 예전 스크립트가 응답 중이에요. 새 버전으로 배포했는지, 새로 배포했다면 새 웹 앱 URL을 연동 탭에 다시 저장했는지 확인해 주세요';
     return msg;
   }
@@ -939,7 +1020,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   var userActive = function () { return true; };
   var stateTag = function () { return ''; };
 
-  var TABS = ['notes', 'vac', 'ops', 'meeting', 'manage'];
+  var TABS = ['notes', 'vac', 'ops', 'meeting', 'prog', 'perf', 'manage'];
   function showTab(name) {
     if (!unlocked) return;
     if (TABS.indexOf(name) < 0) name = 'notes';
@@ -1004,7 +1085,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       })
       .then(function () { out.textContent = lines.join('\n'); });
   });
-  var GS_CODE = "/**\n * 천안시하모니주간보호센터 문서 관리 시스템 - Google 스프레드시트 연동 스크립트\n * 사용: 스프레드시트 > 확장 프로그램 > Apps Script 에 붙여넣기 > 배포 > 새 배포(웹 앱, 액세스: 모든 사용자)\n * 교체 전에 스프레드시트를 '사본 만들기'로 백업해 두세요.\n * 각 탭의 1행은 머리글이며, 기록 1건이 1행입니다. 새 항목이 생기면 열이 자동으로 늘어나요.\n */\nvar ACCESS_PIN = '__PIN__';   // 문서 관리 시스템의 접속 암호와 같아야 해요\nvar COLS = ['users', 'notes', 'weeklylogs', 'meetings', 'vacstaff', 'vacrecs'];\nvar MAX_CELL = 49000;\nvar PHOTO_COL = 'notephotos';   // 특이사항 사진 보관 탭 (화면 로딩 때 한꺼번에 읽지 않고 필요할 때만 읽어요)\nvar PHOTO_CHUNK = 40000;\nvar VERSION = 'v10';  // 웹 앱이 새 스크립트로 응답하는지 화면에서 확인하는 용도\n// 이 스크립트가 시트에서 '확장 프로그램 > Apps Script'로 열린 것이면 비워 두세요.\n// 독립 스크립트(script.google.com에서 따로 만든 것)면 시트 주소 .../d/여기부분/edit 의 ID를 넣어 주세요.\nvar SPREADSHEET_ID = '';\n\nfunction doGet(e) {\n  return handle_(function () {\n    check_(e.parameter.pin);\n    if (e.parameter.action === 'photos') return readPhotos_(String(e.parameter.ids || '').split(',').filter(String));\n    return readAll_();\n  });\n}\n\nfunction doPost(e) {\n  return handle_(function () {\n    var b = JSON.parse(e.postData.contents);\n    check_(b.pin);\n    var lock = LockService.getScriptLock();\n    lock.waitLock(20000);\n    try {\n      if (b.action === 'put') putRec_(b.col, b.rec);\n      else if (b.action === 'delete') delRec_(b.col, b.id);\n      else if (b.action === 'syncAll') syncAll_(b.data || {});\n      else if (b.action === 'putPhoto') putPhoto_(b.pid, b.noteId, b.data);\n      else if (b.action === 'delPhotos') delPhotos_(b.pids || [], b.noteId);\n      else throw new Error('unknown action: ' + b.action);\n    } finally { lock.releaseLock(); }\n    return readAll_();\n  });\n}\n\nfunction handle_(fn) {\n  var out;\n  try { out = { ok: true, ver: VERSION, data: fn() }; } catch (err) { out = { ok: false, ver: VERSION, error: String(err && err.message ? err.message : err) }; }\n  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction check_(pin) { if (String(pin) !== ACCESS_PIN) throw new Error('접속 암호가 올바르지 않아요'); }\nfunction sheet_(col) {\n  if (COLS.indexOf(col) < 0 && col !== PHOTO_COL) throw new Error('unknown col: ' + col);\n  var ss = null;\n  if (SPREADSHEET_ID) ss = SpreadsheetApp.openById(SPREADSHEET_ID);\n  else { try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) {} }\n  if (!ss) throw new Error('스프레드시트를 찾을 수 없어요. Code.gs 맨 위 SPREADSHEET_ID에 시트 주소의 ID를 넣어 주세요');\n  return ss.getSheetByName(col) || ss.insertSheet(col);\n}\nfunction headers_(sh) {\n  if (sh.getLastColumn() < 1) { sh.getRange(1, 1).setValue('id'); return ['id']; }\n  var h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);\n  if (h.indexOf('id') !== 0) {\n    if (sh.getLastRow() > 1) throw new Error('\"' + sh.getName() + '\" 탭의 1열 머리글이 id가 아니에요. 기존 데이터 보호를 위해 중단했어요');\n    h = ['id']; sh.clear(); sh.getRange(1, 1).setValue('id');\n  }\n  return h;\n}\nfunction ensureHeaders_(sh, keys) {\n  var h = headers_(sh), added = false;\n  keys.forEach(function (k) { if (h.indexOf(k) < 0) { h.push(k); added = true; } });\n  if (added) sh.getRange(1, 1, 1, h.length).setValues([h]);\n  return h;\n}\nfunction ser_(v) {\n  if (v === null || v === undefined) return '';\n  var t = (typeof v === 'object') ? JSON.stringify(v) : String(v);\n  if (t.length > MAX_CELL) throw new Error('내용이 너무 길어 저장할 수 없어요(한 칸 5만 자 제한)');\n  return t;\n}\nfunction des_(v) {\n  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');\n  if (typeof v === 'string') {\n    var t = v.trim(), c = t.charAt(0);\n    if (c === '[' || c === '{') { try { return JSON.parse(t); } catch (e) {} }\n  }\n  return v;\n}\nfunction readSheet_(col) {\n  var sh = sheet_(col);\n  if (sh.getLastRow() < 2 || sh.getLastColumn() < 1) return [];\n  var vals = sh.getDataRange().getValues(), h = vals[0].map(String), out = [];\n  for (var r = 1; r < vals.length; r++) {\n    var o = {};\n    for (var c = 0; c < h.length; c++) { if (h[c]) o[h[c]] = des_(vals[r][c]); }\n    if (o.id !== '' && o.id !== undefined) out.push(o);\n  }\n  return out;\n}\nfunction readAll_() { var d = {}; COLS.forEach(function (c) { d[c] = readSheet_(c); }); return d; }\n\nfunction rowOf_(sh, id) {\n  var n = sh.getLastRow(); if (n < 2) return -1;\n  var ids = sh.getRange(2, 1, n - 1, 1).getValues();\n  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;\n  return -1;\n}\nfunction putRec_(col, rec) {\n  if (!rec || !rec.id) throw new Error('invalid record: id 없음');\n  var sh = sheet_(col), h = ensureHeaders_(sh, Object.keys(rec));\n  var row = h.map(function (k) { return ser_(rec[k]); });\n  var r = rowOf_(sh, rec.id); if (r < 0) r = sh.getLastRow() + 1;\n  var rg = sh.getRange(r, 1, 1, h.length);\n  rg.setNumberFormat('@'); rg.setValues([row]);\n}\nfunction delRec_(col, id) { var sh = sheet_(col), r = rowOf_(sh, id); if (r > 0) sh.deleteRow(r); }\nfunction syncAll_(data) {\n  Object.keys(data).forEach(function (col) {\n    var recs = data[col] || [], sh = sheet_(col), keys = [];\n    recs.forEach(function (r) { Object.keys(r).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });\n    var h = ensureHeaders_(sh, keys);\n    if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();\n    if (!recs.length) return;\n    var rows = recs.map(function (r) { return h.map(function (k) { return ser_(r[k]); }); });\n    var rg = sh.getRange(2, 1, rows.length, h.length); rg.setNumberFormat('@'); rg.setValues(rows);\n  });\n}\n\n/* ---- 특이사항 사진: 한 장을 4만 자 단위로 쪼개 notephotos 탭의 여러 행에 저장해요 ---- */\nfunction photoSheet_() {\n  var sh = sheet_(PHOTO_COL);\n  if (sh.getLastColumn() < 1) sh.getRange(1, 1, 1, 5).setValues([['id', 'pid', 'noteId', 'k', 'data']]);\n  return sh;\n}\nfunction putPhoto_(pid, noteId, data) {\n  if (!pid || !data) throw new Error('invalid photo');\n  delPhotos_([pid]);\n  var sh = photoSheet_(), rows = [], i, k = 0;\n  for (i = 0; i < data.length; i += PHOTO_CHUNK, k++) rows.push([pid + '_' + k, pid, noteId || '', k, data.substr(i, PHOTO_CHUNK)]);\n  var rg = sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5);\n  rg.setNumberFormat('@'); rg.setValues(rows);\n}\nfunction delPhotos_(pids, noteId) {\n  var sh = photoSheet_(), n = sh.getLastRow(); if (n < 2) return;\n  var vals = sh.getRange(2, 1, n - 1, 3).getValues();\n  for (var i = vals.length - 1; i >= 0; i--) {\n    if (pids.indexOf(String(vals[i][1])) >= 0 || (noteId && String(vals[i][2]) === String(noteId))) sh.deleteRow(i + 2);\n  }\n}\nfunction readPhotos_(ids) {\n  var sh = photoSheet_(), n = sh.getLastRow(), out = {}; if (n < 2 || !ids.length) return out;\n  var vals = sh.getRange(2, 1, n - 1, 5).getValues(), parts = {};\n  vals.forEach(function (r) {\n    var pid = String(r[1]); if (ids.indexOf(pid) < 0) return;\n    (parts[pid] = parts[pid] || []).push([Number(r[3]), String(r[4])]);\n  });\n  Object.keys(parts).forEach(function (pid) {\n    parts[pid].sort(function (a, b) { return a[0] - b[0]; });\n    out[pid] = parts[pid].map(function (x) { return x[1]; }).join('');\n  });\n  return out;\n}\n";
+  var GS_CODE = "/**\n * 천안시하모니주간보호센터 문서 관리 시스템 - Google 스프레드시트 연동 스크립트\n * 사용: 스프레드시트 > 확장 프로그램 > Apps Script 에 붙여넣기 > 배포 > 새 배포(웹 앱, 액세스: 모든 사용자)\n * 교체 전에 스프레드시트를 '사본 만들기'로 백업해 두세요.\n * 각 탭의 1행은 머리글이며, 기록 1건이 1행입니다. 새 항목이 생기면 열이 자동으로 늘어나요.\n */\nvar ACCESS_PIN = '__PIN__';   // 문서 관리 시스템의 접속 암호와 같아야 해요\nvar COLS = ['users', 'notes', 'weeklylogs', 'meetings', 'vacstaff', 'vacrecs', 'programs', 'proglogs'];\nvar MAX_CELL = 49000;\nvar PHOTO_COL = 'notephotos';   // 특이사항 사진 보관 탭 (화면 로딩 때 한꺼번에 읽지 않고 필요할 때만 읽어요)\nvar PHOTO_CHUNK = 40000;\nvar VERSION = 'v11';  // 웹 앱이 새 스크립트로 응답하는지 화면에서 확인하는 용도\n// 이 스크립트가 시트에서 '확장 프로그램 > Apps Script'로 열린 것이면 비워 두세요.\n// 독립 스크립트(script.google.com에서 따로 만든 것)면 시트 주소 .../d/여기부분/edit 의 ID를 넣어 주세요.\nvar SPREADSHEET_ID = '';\n\nfunction doGet(e) {\n  return handle_(function () {\n    check_(e.parameter.pin);\n    if (e.parameter.action === 'photos') return readPhotos_(String(e.parameter.ids || '').split(',').filter(String));\n    return readAll_();\n  });\n}\n\nfunction doPost(e) {\n  return handle_(function () {\n    var b = JSON.parse(e.postData.contents);\n    check_(b.pin);\n    var lock = LockService.getScriptLock();\n    lock.waitLock(20000);\n    try {\n      if (b.action === 'put') putRec_(b.col, b.rec);\n      else if (b.action === 'delete') delRec_(b.col, b.id);\n      else if (b.action === 'syncAll') syncAll_(b.data || {});\n      else if (b.action === 'putPhoto') putPhoto_(b.pid, b.noteId, b.data);\n      else if (b.action === 'delPhotos') delPhotos_(b.pids || [], b.noteId);\n      else throw new Error('unknown action: ' + b.action);\n    } finally { lock.releaseLock(); }\n    return readAll_();\n  });\n}\n\nfunction handle_(fn) {\n  var out;\n  try { out = { ok: true, ver: VERSION, data: fn() }; } catch (err) { out = { ok: false, ver: VERSION, error: String(err && err.message ? err.message : err) }; }\n  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);\n}\nfunction check_(pin) { if (String(pin) !== ACCESS_PIN) throw new Error('접속 암호가 올바르지 않아요'); }\nfunction sheet_(col) {\n  if (COLS.indexOf(col) < 0 && col !== PHOTO_COL) throw new Error('unknown col: ' + col);\n  var ss = null;\n  if (SPREADSHEET_ID) ss = SpreadsheetApp.openById(SPREADSHEET_ID);\n  else { try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) {} }\n  if (!ss) throw new Error('스프레드시트를 찾을 수 없어요. Code.gs 맨 위 SPREADSHEET_ID에 시트 주소의 ID를 넣어 주세요');\n  return ss.getSheetByName(col) || ss.insertSheet(col);\n}\nfunction headers_(sh) {\n  if (sh.getLastColumn() < 1) { sh.getRange(1, 1).setValue('id'); return ['id']; }\n  var h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);\n  if (h.indexOf('id') !== 0) {\n    if (sh.getLastRow() > 1) throw new Error('\"' + sh.getName() + '\" 탭의 1열 머리글이 id가 아니에요. 기존 데이터 보호를 위해 중단했어요');\n    h = ['id']; sh.clear(); sh.getRange(1, 1).setValue('id');\n  }\n  return h;\n}\nfunction ensureHeaders_(sh, keys) {\n  var h = headers_(sh), added = false;\n  keys.forEach(function (k) { if (h.indexOf(k) < 0) { h.push(k); added = true; } });\n  if (added) sh.getRange(1, 1, 1, h.length).setValues([h]);\n  return h;\n}\nfunction ser_(v) {\n  if (v === null || v === undefined) return '';\n  var t = (typeof v === 'object') ? JSON.stringify(v) : String(v);\n  if (t.length > MAX_CELL) throw new Error('내용이 너무 길어 저장할 수 없어요(한 칸 5만 자 제한)');\n  return t;\n}\nfunction des_(v) {\n  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');\n  if (typeof v === 'string') {\n    var t = v.trim(), c = t.charAt(0);\n    if (c === '[' || c === '{') { try { return JSON.parse(t); } catch (e) {} }\n  }\n  return v;\n}\nfunction readSheet_(col) {\n  var sh = sheet_(col);\n  if (sh.getLastRow() < 2 || sh.getLastColumn() < 1) return [];\n  var vals = sh.getDataRange().getValues(), h = vals[0].map(String), out = [];\n  for (var r = 1; r < vals.length; r++) {\n    var o = {};\n    for (var c = 0; c < h.length; c++) { if (h[c]) o[h[c]] = des_(vals[r][c]); }\n    if (o.id !== '' && o.id !== undefined) out.push(o);\n  }\n  return out;\n}\nfunction readAll_() { var d = {}; COLS.forEach(function (c) { d[c] = readSheet_(c); }); return d; }\n\nfunction rowOf_(sh, id) {\n  var n = sh.getLastRow(); if (n < 2) return -1;\n  var ids = sh.getRange(2, 1, n - 1, 1).getValues();\n  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;\n  return -1;\n}\nfunction putRec_(col, rec) {\n  if (!rec || !rec.id) throw new Error('invalid record: id 없음');\n  var sh = sheet_(col), h = ensureHeaders_(sh, Object.keys(rec));\n  var row = h.map(function (k) { return ser_(rec[k]); });\n  var r = rowOf_(sh, rec.id); if (r < 0) r = sh.getLastRow() + 1;\n  var rg = sh.getRange(r, 1, 1, h.length);\n  rg.setNumberFormat('@'); rg.setValues([row]);\n}\nfunction delRec_(col, id) { var sh = sheet_(col), r = rowOf_(sh, id); if (r > 0) sh.deleteRow(r); }\nfunction syncAll_(data) {\n  Object.keys(data).forEach(function (col) {\n    var recs = data[col] || [], sh = sheet_(col), keys = [];\n    recs.forEach(function (r) { Object.keys(r).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });\n    var h = ensureHeaders_(sh, keys);\n    if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();\n    if (!recs.length) return;\n    var rows = recs.map(function (r) { return h.map(function (k) { return ser_(r[k]); }); });\n    var rg = sh.getRange(2, 1, rows.length, h.length); rg.setNumberFormat('@'); rg.setValues(rows);\n  });\n}\n\n/* ---- 특이사항 사진: 한 장을 4만 자 단위로 쪼개 notephotos 탭의 여러 행에 저장해요 ---- */\nfunction photoSheet_() {\n  var sh = sheet_(PHOTO_COL);\n  if (sh.getLastColumn() < 1) sh.getRange(1, 1, 1, 5).setValues([['id', 'pid', 'noteId', 'k', 'data']]);\n  return sh;\n}\nfunction putPhoto_(pid, noteId, data) {\n  if (!pid || !data) throw new Error('invalid photo');\n  delPhotos_([pid]);\n  var sh = photoSheet_(), rows = [], i, k = 0;\n  for (i = 0; i < data.length; i += PHOTO_CHUNK, k++) rows.push([pid + '_' + k, pid, noteId || '', k, data.substr(i, PHOTO_CHUNK)]);\n  var rg = sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5);\n  rg.setNumberFormat('@'); rg.setValues(rows);\n}\nfunction delPhotos_(pids, noteId) {\n  var sh = photoSheet_(), n = sh.getLastRow(); if (n < 2) return;\n  var vals = sh.getRange(2, 1, n - 1, 3).getValues();\n  for (var i = vals.length - 1; i >= 0; i--) {\n    if (pids.indexOf(String(vals[i][1])) >= 0 || (noteId && String(vals[i][2]) === String(noteId))) sh.deleteRow(i + 2);\n  }\n}\nfunction readPhotos_(ids) {\n  var sh = photoSheet_(), n = sh.getLastRow(), out = {}; if (n < 2 || !ids.length) return out;\n  var vals = sh.getRange(2, 1, n - 1, 5).getValues(), parts = {};\n  vals.forEach(function (r) {\n    var pid = String(r[1]); if (ids.indexOf(pid) < 0) return;\n    (parts[pid] = parts[pid] || []).push([Number(r[3]), String(r[4])]);\n  });\n  Object.keys(parts).forEach(function (pid) {\n    parts[pid].sort(function (a, b) { return a[0] - b[0]; });\n    out[pid] = parts[pid].map(function (x) { return x[1]; }).join('');\n  });\n  return out;\n}\n";
   function gsCode() {
     var pin = sheetPin || $('gas-pin').value || EXPECTED_PIN;
     return GS_CODE.replace("'__PIN__'", function () { return JSON.stringify(pin); });
@@ -1155,7 +1236,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   $('n-cancel').addEventListener('click', nReset);
   var N_HEAD = ['일자', '이용자', '구분', '상담 대상·작성자', '내용', '후속 조치'];
   function nRow(n) { return [n.date, userName(n.userId), n.type, n.who, n.content, n.follow]; }
-  function nFiltered() { var f = $('n-filter').value; return S.notes.filter(function (n) { return !f || n.userId === f; }); }
+  function nFiltered() {
+    var f = $('n-filter').value;
+    return S.notes.filter(function (n) {
+      var v = SB.notes || {};
+      return (!f || n.userId === f) && sbDateOk('notes', n.date) && sbHas(n.who, v.staff) && sbHas([n.content, n.follow, n.type, userName(n.userId)].join(' '), v.kw);
+    });
+  }
   function renderNList() {
     var list = nFiltered().sort(function (a, b) { return b.date.localeCompare(a.date); });
     $('n-list').innerHTML = list.length ? list.map(function (n) {
@@ -1165,7 +1252,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         '<p>' + esc(n.content) + '</p>' + (n.follow ? '<dl><dt>후속 조치</dt><dd>' + esc(n.follow) + '</dd></dl>' : '') +
         (ph ? '<div class="thumbs">' + ph + '</div>' : '') +
         '<div class="row" style="margin-top:8px"><button class="btn small" data-ncopy="' + esc(n.id) + '">한 줄 복사</button><button class="btn small" data-nedit="' + esc(n.id) + '">수정</button><button class="btn small danger" data-ndel="' + esc(n.id) + '">삭제</button></div></div>';
-    }).join('') : '<div class="empty">' + (S.notes.length ? '이 이용자의 기록이 아직 없어요.' : '아직 저장된 특이사항이 없어요. 보호자 상담이나 특이한 일이 있을 때 위에 기록해 보세요.') + '</div>';
+    }).join('') : '<div class="empty">' + (S.notes.length ? '조건에 맞는 기록이 없어요.' : '아직 저장된 특이사항이 없어요. 보호자 상담이나 특이한 일이 있을 때 위에 기록해 보세요.') + '</div>';
     loadNotePhotos();
   }
   $('n-filter').addEventListener('change', renderNList);
@@ -1194,6 +1281,65 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     if (!list.length) { toast('복사할 기록이 아직 없어요.'); return; }
     copyText(tsv([N_HEAD].concat(list.map(nRow))));
   });
+
+
+  /* ===== 검색(조회) 바 : 기간 + 담당자 + 제목 + 프로그램 ===== */
+  var SB = {}, SB_CFG = {};
+  function sbEsc(v) { return esc(v == null ? '' : v); }
+  function sbBuild(key, fields, rerender) {
+    SB[key] = SB[key] || {}; SB_CFG[key] = { fields: fields, rerender: rerender };
+    var host = $('sb-' + key); if (!host) return;
+    var h = '<div class="searchbar" data-sb="' + key + '"><div class="sb-f"><label>기간</label><div class="sb-range"><input type="date" data-sbf="from" aria-label="시작일"> ~ <input type="date" data-sbf="to" aria-label="종료일"></div></div>' +
+      '<div class="sb-f"><label>&nbsp;</label><div class="sb-btns"><button type="button" class="btn small" data-sbq="1">1개월</button><button type="button" class="btn small" data-sbq="3">3개월</button><button type="button" class="btn small" data-sbq="6">6개월</button><button type="button" class="btn small" data-sbq="12">1년</button></div></div>';
+    fields.forEach(function (f) {
+      if (f === 'staff') h += '<div class="sb-f"><label>담당자</label><input type="text" data-sbf="staff" placeholder="담당자 이름"></div>';
+      if (f === 'title') h += '<div class="sb-f"><label>제목</label><input type="text" data-sbf="title" placeholder="제목"></div>';
+      if (f === 'kw') h += '<div class="sb-f"><label>내용·메모</label><input type="text" data-sbf="kw" placeholder="검색어"></div>';
+      if (f === 'prog') h += '<div class="sb-f"><label>프로그램</label><select data-sbf="prog"><option value="">전체</option></select></div>';
+    });
+    h += '<div class="sb-f"><label>&nbsp;</label><div class="sb-btns"><button type="button" class="btn small primary" data-sbgo="1">조회</button><button type="button" class="btn small" data-sbreset="1">초기화</button></div></div></div>';
+    host.innerHTML = h;
+  }
+  function sbProgOpts() {
+    var seen = {}, names = [];
+    S.programs.forEach(function (p) { if (p.name && !seen[p.name]) { seen[p.name] = 1; names.push(p.name); } });
+    S.proglogs.forEach(function (l) { if (l.pname && !seen[l.pname]) { seen[l.pname] = 1; names.push(l.pname); } });
+    return names;
+  }
+  function sbRefreshProg() {
+    var bar = document.querySelector('[data-sb="prog"] select[data-sbf="prog"]'); if (!bar) return;
+    var cur = bar.value, o = '<option value="">전체</option>' + sbProgOpts().map(function (n) { return '<option value="' + sbEsc(n) + '">' + sbEsc(n) + '</option>'; }).join('');
+    bar.innerHTML = o; bar.value = cur;
+  }
+  function sbRead(bar) {
+    var v = {}; Array.prototype.forEach.call(bar.querySelectorAll('[data-sbf]'), function (el) { v[el.dataset.sbf] = el.value.trim(); });
+    return v;
+  }
+  function sbApply(bar) {
+    var key = bar.dataset.sb, v = sbRead(bar);
+    if (v.from && v.to && v.from > v.to) { toast('시작일이 종료일보다 늦어요. 날짜를 확인해 주세요.'); return; }
+    SB[key] = v; SB_CFG[key].rerender();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var bar = b.closest('.searchbar'); if (!bar) return;
+    if (b.dataset.sbq) {
+      var n = parseInt(b.dataset.sbq, 10), t = new Date(), f = new Date(t.getFullYear(), t.getMonth() - n, t.getDate());
+      bar.querySelector('[data-sbf="from"]').value = fmtD(f); bar.querySelector('[data-sbf="to"]').value = fmtD(t);
+    }
+    if (b.dataset.sbgo) sbApply(bar);
+    if (b.dataset.sbreset) {
+      Array.prototype.forEach.call(bar.querySelectorAll('[data-sbf]'), function (el) { el.value = ''; });
+      SB[bar.dataset.sb] = {}; SB_CFG[bar.dataset.sb].rerender();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var bar = e.target.closest && e.target.closest('.searchbar'); if (bar) { e.preventDefault(); sbApply(bar); }
+  });
+  function sbDateOk(key, d) { var v = SB[key] || {}; return (!v.from || d >= v.from) && (!v.to || d <= v.to); }
+  function sbHas(hay, needle) { return !needle || String(hay || '').toLowerCase().indexOf(String(needle).toLowerCase()) >= 0; }
+  function sbActive(key) { var v = SB[key] || {}; return !!(v.from || v.to || v.staff || v.title || v.kw || v.prog); }
 
   /* ===== 운영일지 · 교사회의일지 ===== */
   var DOW = ['월', '화', '수', '목', '금'];
@@ -1241,9 +1387,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   function dlHtml(t, v) { return v ? '<dl><dt>' + esc(t) + '</dt><dd>' + esc(v) + '</dd></dl>' : ''; }
 
   /* --- 결재라인 (선택형) --- */
-  var APPR_LINES = { '3': ['담당', '팀장', '센터장'], '2': ['담당', '센터장'], '0': [] };
-  var APPR_LABEL = { '3': '담당 · 팀장 · 센터장', '2': '담당 · 센터장', '0': '결재란 없음' };
-  var APPR_ORDER = ['3', '2', '0'];
+  var APPR_LINES = { '3': ['담당', '팀장', '센터장'], '2': ['담당', '센터장'], '1': ['센터장'] };
+  var APPR_LABEL = { '3': '담당 · 팀장 · 센터장', '2': '담당 · 센터장', '1': '센터장' };
+  var APPR_ORDER = ['3', '2', '1'];
   function apprNorm(rec, defLine) {
     var line = String(rec.apprLine == null ? '' : rec.apprLine), vals = rec.apprVals;
     if (!APPR_LINES[line]) line = defLine;
@@ -1294,7 +1440,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   function blankOps(start) {
     return {
       id: '', start: start, apprLine: '3', apprVals: {}, headcount: '', vacancy: '', hc: [], vc: [], reason: '', rows: [],
-      staff: STAFF_DEFAULT.map(function (n) { return { name: n, work: arr5(), duty: arr5() }; }), visits: []
+      staff: STAFF_DEFAULT.map(function (n) { return { name: n, duty: arr5() }; }), visits: [], schedule: ''
     };
   }
   function ntEntries(x) { if (x && Array.isArray(x.notes)) return x.notes; if (x && x.note) return [{ d: '', t: x.note }]; return []; }
@@ -1305,6 +1451,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   function ntAutoH(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
   function ntAutoVc() { Array.prototype.forEach.call($('o-form').querySelectorAll('[data-vc]'), function (el) { el.style.height = 'auto'; el.style.height = Math.max(52, el.scrollHeight + 2) + 'px'; }); }
   function ntAutoAll() { Array.prototype.forEach.call($('o-form').querySelectorAll('[data-ntt]'), ntAutoH); }
+  var DUTY_OPTS = ['휴가', '연장', '출장', '교육'];
+  function dutySel(k, dd, v, label) {
+    var o = '<option value=""></option>', hit = false;
+    DUTY_OPTS.forEach(function (t) { if (t === v) hit = true; o += '<option value="' + t + '"' + (t === v ? ' selected' : '') + '>' + t + '</option>'; });
+    if (v && !hit) o += '<option value="' + esc(v) + '" selected>' + esc(v) + '</option>';
+    return '<select data-su="' + k + '" data-d="' + dd + '" aria-label="' + esc(label) + '">' + o + '</select>';
+  }
   function opsFormHtml(rec) {
     var L = dayLabels(rec.start), d;
     var rm = {}; (rec.rows || []).forEach(function (x) { rm[x.name] = x; });
@@ -1344,15 +1497,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     });
     h += '</tbody></table></div>';
 
-    h += '<div class="form-banner">종사자별 주요업무 및 직원복무 · 내방 (' + esc(shortRange(rec.start)) + ')</div>';
+    h += '<div class="form-banner">종사자별 직원복무 · 내방 (' + esc(shortRange(rec.start)) + ')</div>';
     var staff = (rec.staff && rec.staff.length) ? rec.staff : blankOps(rec.start).staff;
-    h += '<div class="tablewrap"><table class="ftable stf"><tbody><tr class="sp1"><th rowspan="' + (1 + staff.length * 2) + '" class="grp">종사자별<br>주요업무<br>및<br>직원복무</th><th class="c-name">종사자</th><th class="c-gb">구분</th>' + dayTh + '</tr>';
+    h += '<div class="tablewrap"><table class="ftable stf"><tbody><tr class="sp1"><th rowspan="' + (1 + staff.length) + '" class="grp">종사자별<br>직원복무</th><th class="c-name">종사자</th>' + dayTh + '</tr>';
     staff.forEach(function (s, k) {
-      var w = arr5(s.work), u = arr5(s.duty);
-      h += '<tr class="sp1"><td rowspan="2"><input type="text" class="stn" data-sname="' + k + '" value="' + esc(s.name) + '" aria-label="종사자 이름"></td><th>주요업무</th>' +
-        w.map(function (v, dd) { return '<td class="l"><textarea rows="2" data-sw="' + k + '" data-d="' + dd + '" aria-label="' + esc(s.name + ' 주요업무 ' + L[dd]) + '">' + esc(v) + '</textarea></td>'; }).join('') + '</tr>';
-      h += '<tr><th>복무</th>' +
-        u.map(function (v, dd) { return '<td><input type="text" data-su="' + k + '" data-d="' + dd + '" value="' + esc(v) + '" aria-label="' + esc(s.name + ' 복무 ' + L[dd]) + '"></td>'; }).join('') + '</tr>';
+      var u = arr5(s.duty);
+      h += '<tr><td><input type="text" class="stn" data-sname="' + k + '" value="' + esc(s.name) + '" aria-label="종사자 이름"></td>' +
+        u.map(function (v, dd) { return '<td>' + dutySel(k, dd, v, s.name + ' 복무 ' + L[dd]) + '</td>'; }).join('') + '</tr>';
     });
     h += '</tbody></table></div>';
 
@@ -1365,6 +1516,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         vv.map(function (v, dd) { return '<td><input type="text" data-v="' + i + '" data-d="' + dd + '" value="' + esc(v) + '" aria-label="' + esc(r.name + ' ' + L[dd]) + '"></td>'; }).join('') + '</tr>';
     });
     h += '</tbody></table></div>';
+
+    h += '<div class="tablewrap" style="margin-top:16px"><table class="ftable sch"><tbody><tr><th>주요<br>일정</th><td class="l"><textarea rows="6" id="o-sched" aria-label="주요일정">' + esc(rec.schedule || '') + '</textarea></td></tr></tbody></table></div>';
     return h;
   }
   function opsCapture() {
@@ -1387,18 +1540,16 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       rec.rows.push({ cat: r.l2 + (r.l3 ? '/' + r.l3 : ''), name: r.name, d: d, total: numSum(d), notes: ents, note: ents.map(function (e) { return (e.d !== '' ? DL[e.d] + ' ' : '') + e.t; }).join(' / ') });
     });
     root.querySelectorAll('[data-sname]').forEach(function (el) {
-      var si = el.dataset.sname, w = [], u = [];
-      for (k = 0; k < 5; k++) {
-        var a = root.querySelector('[data-sw="' + si + '"][data-d="' + k + '"]'), b = root.querySelector('[data-su="' + si + '"][data-d="' + k + '"]');
-        w.push(a ? a.value.trim() : ''); u.push(b ? b.value.trim() : '');
-      }
-      rec.staff.push({ name: el.value.trim(), work: w, duty: u });
+      var si = el.dataset.sname, u = [];
+      for (k = 0; k < 5; k++) { var b = root.querySelector('[data-su="' + si + '"][data-d="' + k + '"]'); u.push(b ? b.value.trim() : ''); }
+      rec.staff.push({ name: el.value.trim(), duty: u });
     });
     OP_VISITS.forEach(function (r, vi) {
       var d = [];
       for (i = 0; i < 5; i++) { var el = root.querySelector('[data-v="' + vi + '"][data-d="' + i + '"]'); d.push(el ? el.value.trim() : ''); }
       rec.visits.push({ group: r.g, name: r.name, d: d });
     });
+    var sc = root.querySelector('#o-sched'); rec.schedule = sc ? sc.value.trim() : '';
     return rec;
   }
   function opsApplyStart(start, carry) {
@@ -1467,21 +1618,22 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     var out = [['주간운영일지'], ['기간', rangeText(o.start)], [''].concat(L), ['이용자 현원'].concat(arr5(o.hc)), ['결원'].concat(arr5(o.vc)), [],
       ['사업분류', '중분류', '소분류', '세부사업명'].concat(L, ['주간 합계', '비고'])];
     OP_ROWS.forEach(function (r) { var x = rm[r.name] || {}, d = arr5(x.d); out.push(['재활서비스사업', r.l2, r.l3, r.name].concat(d, [numSum(d), x.note || ''])); });
-    out.push([]); out.push(['종사자', '구분'].concat(L));
-    (o.staff || []).forEach(function (s) { out.push([s.name, '주요업무'].concat(arr5(s.work))); out.push(['', '복무'].concat(arr5(s.duty))); });
+    out.push([]); out.push(['종사자'].concat(L));
+    (o.staff || []).forEach(function (s) { out.push([s.name].concat(arr5(s.duty))); });
+    if (o.schedule) { out.push([]); out.push(['주요일정', o.schedule]); }
     out.push([]); out.push(['구분', '세부'].concat(L));
     OP_VISITS.forEach(function (r) { out.push([r.g, r.name].concat(arr5((vm[r.name] || {}).d))); });
     return out;
   }
   function renderOpsList() {
-    var list = S.weeklylogs.slice().sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); });
+    var list = S.weeklylogs.filter(function (o) { var v = SB.ops || {}, e = o.start ? fmtD(addD(parseD(o.start), 4)) : ''; return (!v.from || e >= v.from) && (!v.to || o.start <= v.to); }).sort(function (a, b) { return String(b.start || '').localeCompare(String(a.start || '')); });
     $('o-list').innerHTML = list.length ? list.map(function (o) {
       var tot = 0; (o.rows || []).forEach(function (r) { tot += numSum(r.d); });
       return '<div class="entry"><div class="meta"><span class="date">' + esc(rangeText(o.start)) + '</span>' +
         (o.headcount !== '' && o.headcount != null ? '<span class="tag">현원 ' + esc(o.headcount) + '명</span>' : '') +
         '<span class="tag none">참여 합계 ' + tot + '</span></div>' +
         '<div class="row" style="margin-top:8px"><button class="btn small" data-oedit="' + esc(o.id) + '">불러오기</button><button class="btn small" data-oprint="' + esc(o.id) + '">출력</button><button class="btn small" data-ocopy="' + esc(o.id) + '">표로 복사</button><button class="btn small danger" data-odel="' + esc(o.id) + '">삭제</button></div></div>';
-    }).join('') : '<div class="empty">아직 저장된 운영일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.</div>';
+    }).join('') : '<div class="empty">' + (S.weeklylogs.length ? '조건에 맞는 운영일지가 없어요.' : '아직 저장된 운영일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.') + '</div>';
   }
   $('o-list').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -1572,7 +1724,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       (m.signs || []).map(function (s) { return s.name + (s.ok ? '(확인)' : '( )'); }).join(', ')];
   }
   function renderMeetingList() {
-    var list = S.meetings.slice().sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var list = S.meetings.filter(function (m) { return sbDateOk('meeting', m.date); }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     $('m-list').innerHTML = list.length ? list.map(function (m) {
       var plans = (m.plans || []).filter(function (p) { return p.text; });
       return '<div class="entry"><div class="meta"><span class="date">' + esc(m.date) + '</span>' +
@@ -1581,7 +1733,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         (plans.length ? '<dl><dt>주간업무계획</dt>' + plans.map(function (p) { return '<dd><strong>' + esc(p.name) + '</strong> ' + esc(p.text) + '</dd>'; }).join('') + '</dl>' : '') +
         dlHtml('담당 이용인 관련', m.clients) + dlHtml('전달사항', m.notice) + dlHtml('논의사항 & 기타', m.discuss) + dlHtml('직원 동향', m.trend) +
         '<div class="row" style="margin-top:8px"><button class="btn small" data-mprint="' + esc(m.id) + '">출력</button><button class="btn small" data-mcopy="' + esc(m.id) + '">한 줄 복사</button><button class="btn small" data-medit="' + esc(m.id) + '">수정</button><button class="btn small danger" data-mdel="' + esc(m.id) + '">삭제</button></div></div>';
-    }).join('') : '<div class="empty">아직 저장된 교사회의일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.</div>';
+    }).join('') : '<div class="empty">' + (S.meetings.length ? '조건에 맞는 교사회의일지가 없어요.' : '아직 저장된 교사회의일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.') + '</div>';
   }
   $('m-list').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
@@ -1624,7 +1776,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     });
   }
   function vNeedScript() {
-    if (!vWarned) { vWarned = true; toast('휴가계를 시트에 저장하려면 시트 스크립트를 새 버전(v10)으로 교체해 주세요. [이용자·시트연동] 탭에 방법이 있어요.', 9000); }
+    if (!vWarned) { vWarned = true; toast('휴가계를 시트에 저장하려면 시트 스크립트를 새 버전(v11)으로 교체해 주세요. [이용자·시트연동] 탭에 방법이 있어요.', 9000); }
   }
   $('v-type').innerHTML = VTYPES.map(function (t) { return '<option>' + t[0] + '</option>'; }).join('');
   $('v-amt').value = 1;
@@ -1641,6 +1793,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     sel.innerHTML = opts; sel.value = cur; if (!sel.value && st.length) sel.value = st[0].id;
     fs.innerHTML = '<option value="">전체 종사자</option>' + opts; fs.value = cf;
     var yr = V.recs.filter(function (r) { return String(r.date).slice(0, 4) === y; });
+    var vsb = SB.vac || {};
     var head = '<tr><th>성명</th><th>입사</th><th>연차</th>';
     for (i = 1; i <= 12; i++) head += '<th>' + i + '월</th>';
     head += '<th>사용</th><th>미사용</th><th>특별</th></tr>';
@@ -1656,11 +1809,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         m.map(function (v) { return '<td>' + vFmt(v) + '</td>'; }).join('') + '<td class="tot">' + vFmt(use) + '</td><td class="tot">' + (d === '' ? '' : vFmt(d - use) || '0') + '</td><td>' + vFmt(sp) + '</td></tr>';
     }).join('');
     $('v-sum').innerHTML = st.length ? '<table class="ftable vac"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">종사자를 추가해 주세요.</div>';
-    var f = fs.value, list = yr.filter(function (r) { return !f || r.sid === f; }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var f = fs.value, base = (vsb.from || vsb.to) ? V.recs.filter(function (r) { return sbDateOk('vac', String(r.date)); }) : yr;
+    var list = base.filter(function (r) { var s0 = st.find(function (x) { return x.id === r.sid; }); return (!f || r.sid === f) && sbHas(s0 ? s0.name : '', vsb.staff) && sbHas((r.type || '') + ' ' + (r.memo || ''), vsb.kw); }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     $('v-list').innerHTML = list.length ? '<div class="tablewrap"><table class="ftable"><thead><tr><th>일자</th><th>종사자</th><th>종류</th><th>일수</th><th>메모</th><th class="noprint"></th></tr></thead><tbody>' + list.map(function (r) {
       var s = st.find(function (x) { return x.id === r.sid; });
       return '<tr><td>' + esc(r.date) + '</td><td>' + esc(s ? s.name : '(삭제됨)') + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.amt) + '</td><td class="l">' + esc(r.memo || '') + '</td><td class="noprint"><button class="btn small danger" data-vdel="' + esc(r.id) + '">삭제</button></td></tr>';
-    }).join('') + '</tbody></table></div>' : '<div class="empty">이 해의 휴가 사용 기록이 없어요.</div>';
+    }).join('') + '</tbody></table></div>' : '<div class="empty">' + (sbActive('vac') ? '조건에 맞는 휴가 기록이 없어요.' : '이 해의 휴가 사용 기록이 없어요.') + '</div>';
     $('v-staff-box').innerHTML = st.length ? '<div class="tablewrap"><table class="ftable"><thead><tr><th>성명</th><th>입사일</th><th>' + y + '년 연차</th><th></th></tr></thead><tbody>' + st.map(function (s) {
       return '<tr><td><input type="text" data-vs="' + esc(s.id) + '" data-f="name" value="' + esc(s.name) + '"></td><td><input type="date" data-vs="' + esc(s.id) + '" data-f="join" value="' + esc(s.join) + '"></td>' +
         '<td><input type="number" step="0.25" min="0" data-vs="' + esc(s.id) + '" data-f="days" value="' + esc(s.days && s.days[y] !== undefined ? s.days[y] : '') + '"></td><td><button class="btn small danger" data-vsdel="' + esc(s.id) + '">삭제</button></td></tr>';
@@ -1696,6 +1850,167 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       chain.then(function () { return del('vacstaff', id); });
     });
   });
+
+
+  /* ===== 프로그램 정보 (이용자·시트연동 탭) ===== */
+  function mpNames() { return OP_ROWS.map(function (r) { return r.name; }); }
+  function renderProgMaster() {
+    var sel = $('mp-name'), cur = sel.value;
+    sel.innerHTML = mpNames().map(function (n) { return '<option>' + esc(n) + '</option>'; }).join(''); if (cur) sel.value = cur;
+    var l = S.programs.filter(function (p) { return p.name; }).sort(function (a, b) { return mpNames().indexOf(a.name) - mpNames().indexOf(b.name); });
+    $('mp-list').innerHTML = l.length ? l.map(function (p) {
+      return '<li><div class="info"><strong>' + esc(p.name) + '</strong><div class="sm">담당자 <input type="text" data-mps="' + esc(p.id) + '" value="' + esc(p.staff || '') + '" style="width:130px;padding:4px 8px" aria-label="담당자"></div></div><button class="btn small danger" data-mpdel="' + esc(p.id) + '">삭제</button></li>';
+    }).join('') : '<li class="empty">등록된 프로그램이 없어요. 위에서 프로그램을 추가해 주세요.</li>';
+  }
+  function mpAdd(name, staff) {
+    var ex = S.programs.find(function (p) { return p.name === name; });
+    if (ex) { if (staff) ex.staff = staff; return put('programs', ex); }
+    var rec = { id: uid(), name: name, staff: staff || '' }; S.programs.push(rec); return put('programs', rec);
+  }
+  $('mp-add').addEventListener('click', function () {
+    var n = $('mp-name').value; if (!n) return;
+    mpAdd(n, $('mp-staff').value.trim()).then(function (ok) { if (ok) { $('mp-staff').value = ''; toast('프로그램 정보를 시트에 저장했어요.'); } });
+  });
+  $('mp-all').addEventListener('click', function () {
+    var chain = Promise.resolve(), c = 0;
+    mpNames().forEach(function (n) { if (!S.programs.some(function (p) { return p.name === n; })) { c++; chain = chain.then(function () { return mpAdd(n, ''); }); } });
+    if (!c) { toast('이미 모두 등록돼 있어요.'); return; }
+    chain.then(function () { saveCache(); renderAll(); toast(c + '개 프로그램을 등록했어요. 필요 없는 건 삭제해 주세요.'); });
+  });
+  $('mp-list').addEventListener('change', function (e) {
+    var el = e.target; if (!el.dataset.mps) return;
+    var p = S.programs.find(function (x) { return x.id === el.dataset.mps; }); if (!p) return;
+    p.staff = el.value.trim(); saveCache(); put('programs', p);
+  });
+  $('mp-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-mpdel]'); if (!b) return;
+    armDelete(b, function () { S.programs = S.programs.filter(function (p) { return p.id !== b.dataset.mpdel; }); saveCache(); renderAll(); del('programs', b.dataset.mpdel); });
+  });
+
+  /* ===== 프로그램 일지 ===== */
+  var pgEditing = null;
+  function blankProg() {
+    return { id: '', date: today(), staff: '', title: '', pname: '', start: '', end: '', count: '', content: '', note: '', apprLine: '3', apprVals: {} };
+  }
+  function pgFormHtml(rec) {
+    var names = sbProgOpts(), opts = '<option value="">선택</option>';
+    if (rec.pname && names.indexOf(rec.pname) < 0) names.push(rec.pname);
+    names.forEach(function (n) { opts += '<option' + (n === rec.pname ? ' selected' : '') + ' value="' + esc(n) + '">' + esc(n) + '</option>'; });
+    var h = '<div class="form-head"><div class="form-title">프 로 그 램 일 지</div></div>';
+    h += '<div class="tablewrap"><table class="ftable pgt"><tbody>' +
+      '<tr><th>일자</th><td><input type="date" id="pg-date" value="' + esc(rec.date) + '"></td><th>담당자</th><td><input type="text" id="pg-staff" value="' + esc(rec.staff) + '"></td><th rowspan="2">제목</th><td rowspan="2" class="l"><textarea rows="3" id="pg-ttl" placeholder="예: 12월 미술활동">' + esc(rec.title) + '</textarea></td></tr>' +
+      '<tr><th>시간</th><td><div class="tm"><input type="time" id="pg-st" value="' + esc(rec.start) + '"> ~ <input type="time" id="pg-en" value="' + esc(rec.end) + '"></div></td><th>인원</th><td><input type="number" min="0" inputmode="numeric" id="pg-cnt" value="' + esc(rec.count) + '"></td></tr>' +
+      '<tr><th>프로그램</th><td><select id="pg-pn">' + opts + '</select></td><td colspan="4" class="l"><textarea rows="7" id="pg-ct" placeholder="프로그램 내용">' + esc(rec.content) + '</textarea></td></tr>' +
+      '<tr><th>특이사항</th><td colspan="5" class="l"><textarea rows="4" id="pg-nt">' + esc(rec.note) + '</textarea></td></tr>' +
+      '</tbody></table></div>';
+    return h;
+  }
+  function pgCapture() {
+    return { date: $('pg-date').value, staff: $('pg-staff').value.trim(), title: $('pg-ttl').value.trim(),
+      start: $('pg-st').value, end: $('pg-en').value, count: $('pg-cnt').value, pname: $('pg-pn').value, content: $('pg-ct').value.trim(), note: $('pg-nt').value.trim() };
+  }
+  function pgRender(rec) {
+    $('pg-form').innerHTML = pgFormHtml(rec);
+    pgEditing = rec.id || null;
+    $('pg-title').textContent = pgEditing ? '프로그램 일지 수정' : '프로그램 일지 작성';
+    $('pg-save').textContent = pgEditing ? '수정 저장' : '프로그램 일지 저장';
+    $('pg-cancel').hidden = !pgEditing;
+  }
+  function pgReset() { pgRender(blankProg()); }
+  $('pg-form').addEventListener('change', function (e) {
+    if (e.target.id !== 'pg-pn') return;
+    var p = S.programs.find(function (x) { return x.name === e.target.value; }), st = $('pg-staff');
+    if (p && p.staff && !st.value.trim()) st.value = p.staff;
+  });
+  $('pg-save').addEventListener('click', function () {
+    var rec = pgCapture();
+    if (!rec.date) { toast('일자를 입력해 주세요.'); return; }
+    if (!rec.pname) { toast('프로그램을 선택해 주세요. 목록이 비어 있으면 [이용자·시트연동] 탭에서 프로그램 정보를 먼저 등록해 주세요.'); return; }
+    rec.id = pgEditing || uid();
+    put('proglogs', rec).then(function (ok) { if (ok) { var sv = S.proglogs.find(function (x) { return x.id === rec.id; }) || rec; pgRender(JSON.parse(JSON.stringify(sv))); toast('프로그램 일지를 구글 시트에 저장했어요. 새로 쓰려면 [새 일지 작성]을 눌러 주세요.'); } });
+  });
+  $('pg-cancel').addEventListener('click', pgReset);
+  var PG_HEAD = ['일자', '프로그램', '제목', '담당자', '시간', '인원', '프로그램 내용', '특이사항'];
+  function pgTime(l) { return l.start || l.end ? (l.start || '') + ' ~ ' + (l.end || '') : ''; }
+  function pgRow(l) { return [l.date, l.pname, l.title, l.staff, pgTime(l), l.count, l.content, l.note]; }
+  function renderProgList() {
+    sbRefreshProg();
+    var pn = $('pg-pn');
+    if (pn) { var pv = pn.value, no = ['<option value="">선택</option>']; sbProgOpts().forEach(function (n) { no.push('<option value="' + esc(n) + '">' + esc(n) + '</option>'); }); pn.innerHTML = no.join(''); pn.value = pv; }
+    var v = SB.prog || {};
+    var list = S.proglogs.filter(function (l) {
+      return sbDateOk('prog', l.date) && sbHas(l.staff, v.staff) && sbHas(l.title, v.title) && (!v.prog || l.pname === v.prog);
+    }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    $('pg-list').innerHTML = list.length ? list.map(function (l) {
+      return '<div class="entry"><div class="meta"><span class="date">' + esc(l.date) + '</span><strong>' + esc(l.title || l.pname) + '</strong><span class="tag">' + esc(l.pname) + '</span>' +
+        (l.staff ? '<span style="color:var(--muted);font-size:0.85rem">담당 ' + esc(l.staff) + '</span>' : '') +
+        (pgTime(l) ? '<span style="color:var(--muted);font-size:0.85rem">' + esc(pgTime(l)) + '</span>' : '') +
+        (l.count !== '' && l.count != null ? '<span class="tag none">' + esc(l.count) + '명</span>' : '') + '</div>' +
+        dlHtml('프로그램 내용', l.content) + dlHtml('특이사항', l.note) +
+        '<div class="row" style="margin-top:8px"><button class="btn small" data-gprint="' + esc(l.id) + '">출력</button><button class="btn small" data-gcopy="' + esc(l.id) + '">한 줄 복사</button><button class="btn small" data-gedit="' + esc(l.id) + '">수정</button><button class="btn small danger" data-gdel="' + esc(l.id) + '">삭제</button></div></div>';
+    }).join('') : '<div class="empty">' + (S.proglogs.length ? '조건에 맞는 프로그램 일지가 없어요.' : '아직 저장된 프로그램 일지가 없어요. 위 양식을 채우고 저장하면 여기에 쌓여요.') + '</div>';
+  }
+  $('pg-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var id = b.dataset.gprint || b.dataset.gcopy || b.dataset.gedit || b.dataset.gdel;
+    var l = S.proglogs.find(function (x) { return x.id === id; }); if (!l) return;
+    if (b.dataset.gprint) { pgRender(JSON.parse(JSON.stringify(l))); openPrint('prog'); }
+    if (b.dataset.gcopy) copyText(tsv([pgRow(l)]));
+    if (b.dataset.gedit) { pgRender(JSON.parse(JSON.stringify(l))); $('pg-title').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (b.dataset.gdel) armDelete(b, function () { del('proglogs', id); });
+  });
+
+  /* ===== 실적 : 운영일지 프로그램 횟수 vs 프로그램 일지 횟수 ===== */
+  var pfMonth = today().slice(0, 7);
+  function pfCalc(ym) {
+    var cnt = {}, log = {}, names = [], seen = {};
+    function addName(n) { if (n && !seen[n]) { seen[n] = 1; names.push(n); } }
+    S.programs.forEach(function (p) { addName(p.name); });
+    S.weeklylogs.forEach(function (w) {
+      if (!w.start) return;
+      var ds = weekDates(w.start);
+      (w.rows || []).forEach(function (r) {
+        if (!seen[r.name]) return;
+        (r.d || []).forEach(function (v, i) {
+          if (!ds[i]) return;
+          var n = parseFloat(v); if (isNaN(n) || n <= 0) return;
+          if (fmtD(ds[i]).slice(0, 7) === ym) cnt[r.name] = (cnt[r.name] || 0) + n;
+        });
+      });
+    });
+    S.proglogs.forEach(function (l) {
+      if (!l.pname || String(l.date).slice(0, 7) !== ym) return;
+      addName(l.pname); log[l.pname] = (log[l.pname] || 0) + 1;
+    });
+    var order = mpNames();
+    names.sort(function (a, b) { var x = order.indexOf(a), y = order.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
+    return names.map(function (n) { return { name: n, ops: cnt[n] || 0, log: log[n] || 0 }; });
+  }
+  function pfStatus(rows) {
+    var any = rows.some(function (r) { return r.ops || r.log; }), bad = rows.filter(function (r) { return r.ops !== r.log; }).length;
+    return { any: any, bad: bad };
+  }
+  function renderPerf() {
+    var ym = pfMonth, y = ym.slice(0, 4), cur = parseInt(ym.slice(5, 7), 10);
+    $('pf-month').value = ym;
+    var chips = '';
+    for (var m = 1; m <= 12; m++) {
+      var key = y + '-' + pad(m), st = pfStatus(pfCalc(key));
+      chips += '<button type="button" class="pf-chip ' + (st.bad ? 'bad' : (st.any ? 'ok' : '')) + (m === cur ? ' cur' : '') + '" data-pfm="' + key + '">' + m + '월</button>';
+    }
+    $('pf-chips').innerHTML = chips;
+    var rows = pfCalc(ym), st2 = pfStatus(rows), label = y + '년 ' + cur + '월';
+    if (!rows.length) { $('pf-body').innerHTML = '<div class="empty">등록된 프로그램이 없어요. [이용자·시트연동] 탭의 프로그램 정보에서 먼저 등록해 주세요.</div>'; return; }
+    var h = '<div class="pf-sum ' + (st2.bad ? 'bad' : 'ok') + '">' + esc(label) + ' · ' + (st2.bad ? '횟수가 맞지 않는 프로그램이 ' + st2.bad + '개 있어요' : (st2.any ? '모든 프로그램 횟수가 일치해요' : '입력된 횟수가 아직 없어요')) + '</div>';
+    h += '<div class="tablewrap"><table class="ftable"><thead><tr><th>프로그램</th><th>운영일지 횟수</th><th>프로그램 일지 횟수</th><th>차이</th><th>확인</th></tr></thead><tbody>' + rows.map(function (r) {
+      var diff = r.ops - r.log, bad = diff !== 0;
+      return '<tr' + (bad ? ' class="bad"' : '') + '><td>' + esc(r.name) + '</td><td>' + r.ops + '</td><td>' + r.log + '</td><td>' + (diff > 0 ? '+' + diff : diff) + '</td><td class="' + (bad ? 'badtxt' : 'oktxt') + '">' + (bad ? '불일치' : (r.ops || r.log ? '일치' : '-')) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+    $('pf-body').innerHTML = h;
+    $('pf-body').dataset.label = label;
+  }
+  $('pf-go').addEventListener('click', function () { var v = $('pf-month').value; if (v) { pfMonth = v; renderPerf(); } });
+  $('pf-chips').addEventListener('click', function (e) { var b = e.target.closest('button[data-pfm]'); if (b) { pfMonth = b.dataset.pfm; renderPerf(); } });
 
   /* --- 출력 (화면의 양식 그대로, 가로/세로 선택 · 제목 20pt / 표 11pt 실제 크기) --- */
   function nPrintList(opt) {
@@ -1738,7 +2053,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         var h = document.createElement('h2'); h.textContent = title; box.appendChild(h);
         if (el) box.appendChild(cloneForPrint(el));
       }
-      if (m === 'sum' || m === 'both') sec(y + '년 종사자 휴가계 현황', $('v-sum'));
+      if (m === 'sum' || m === 'both') {
+        var hd = document.createElement('div'); hd.className = 'form-head';
+        hd.innerHTML = '<div class="form-title">' + esc(y + '년 종사자 휴가계 현황') + '</div>' + (APPR_LINES[opt.appr] && APPR_LINES[opt.appr].length ? '<div class="apprbox">' + apprTable(opt.appr, {}).replace(/<input[^>]*>/g, '') + '</div>' : '');
+        box.appendChild(hd); box.appendChild(cloneForPrint($('v-sum')));
+      }
       if (m === 'list' || m === 'both') {
         var f = $('v-filter'), who = f && f.value && f.selectedIndex >= 0 ? f.options[f.selectedIndex].text : '';
         var h2 = document.createElement('h2'); h2.textContent = y + '년 종사자 휴가 사용 내역' + (who ? ' (' + who + ')' : '');
@@ -1748,7 +2067,13 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       return box;
     }, orient: 'landscape' },
     ops: { ids: ['o-form'], panel: false, orient: 'portrait' },
-    meeting: { ids: ['m-form'], panel: false, orient: 'portrait' }
+    meeting: { ids: ['m-form'], panel: false, orient: 'portrait' },
+    prog: { ids: ['pg-form'], panel: false, orient: 'portrait' },
+    perf: { build: function () {
+      var box = document.createElement('div'), h = document.createElement('h2');
+      h.textContent = (($('pf-body').dataset.label) || '') + ' 프로그램 실적'; box.appendChild(h);
+      box.appendChild(cloneForPrint($('pf-body'))); return box;
+    }, orient: 'portrait' }
   };
   var printTab = '';
   function cloneForPrint(src) {
@@ -1817,7 +2142,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
         '<p class="hint">이용자는 화면에서 고른 보기(전체 또는 한 명) 그대로 출력돼요.</p>';
     } else if (x === 'vac') {
       ex.innerHTML = '<div class="orient" style="grid-template-columns:1fr"><label><input type="radio" name="p-vac" value="both" checked> 휴가계 현황 + 사용 내역 모두</label>' +
-        '<label><input type="radio" name="p-vac" value="sum"> 휴가계 현황(표)만</label><label><input type="radio" name="p-vac" value="list"> 사용 내역만</label></div>';
+        '<label><input type="radio" name="p-vac" value="sum"> 휴가계 현황(표)만</label><label><input type="radio" name="p-vac" value="list"> 사용 내역만</label></div>' +
+        '<div style="margin-top:12px"><label for="p-appr">휴가계 현황 결재라인 (사용 내역에는 결재칸이 들어가지 않아요)</label><select id="p-appr">' + APPR_ORDER.map(function (k) { return '<option value="' + k + '">' + esc(APPR_LABEL[k]) + '</option>'; }).join('') + '</select></div>';
     } else ex.innerHTML = '';
     $('print-modal').hidden = false;
     $('p-go').focus();
@@ -1831,7 +2157,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
       opt.from = ($('p-from') || {}).value || ''; opt.to = ($('p-to') || {}).value || ''; opt.photos = !!($('p-photos') && $('p-photos').checked);
       if (opt.from && opt.to && opt.from > opt.to) { toast('시작일이 종료일보다 늦어요. 날짜를 확인해 주세요.'); return; }
     }
-    if (printTab === 'vac') { var vr = document.querySelector('input[name="p-vac"]:checked'); opt.vac = vr ? vr.value : 'both'; }
+    if (printTab === 'vac') { var vr = document.querySelector('input[name="p-vac"]:checked'); opt.vac = vr ? vr.value : 'both'; opt.appr = ($('p-appr') || {}).value || '3'; }
     $('print-modal').hidden = true;
     doPrint(printTab, o, opt);
   });
@@ -1871,9 +2197,15 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   document.addEventListener('focusout', function () { setTimeout(fitSoon, 250); });
   new MutationObserver(fitSoon).observe($('app-wrap'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
+  sbBuild('notes', ['staff', 'kw'], function () { renderNList(); });
+  sbBuild('vac', ['staff', 'kw'], function () { renderVac(); });
+  sbBuild('ops', [], function () { renderOpsList(); });
+  sbBuild('meeting', [], function () { renderMeetingList(); });
+  sbBuild('prog', ['staff', 'title', 'prog'], function () { renderProgList(); });
+  pgReset();
   function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(fn.name, e); } }
   function renderAll() {
-    [renderManage, renderNForm, renderNList, renderOpsList, renderMeetingList, opsSync, renderVac].forEach(function (f) { safe(f); });
+    [renderManage, renderProgMaster, renderNForm, renderNList, renderOpsList, renderMeetingList, renderProgList, renderPerf, opsSync, renderVac].forEach(function (f) { safe(f); });
   }
 
   // 시작 시 항상 잠금화면 상태로 대기
