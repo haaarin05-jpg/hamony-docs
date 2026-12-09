@@ -1907,7 +1907,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     h += '<div class="tablewrap"><table class="ftable pgt"><tbody>' +
       '<tr><th>일자</th><td><input type="date" id="pg-date" value="' + esc(rec.date) + '"></td><th>담당자</th><td><input type="text" id="pg-staff" value="' + esc(rec.staff) + '"></td><th rowspan="2">제목</th><td rowspan="2" class="l"><textarea rows="3" id="pg-ttl" placeholder="예: 12월 미술활동">' + esc(rec.title) + '</textarea></td></tr>' +
       '<tr><th>시간</th><td><div class="tm"><input type="time" id="pg-st" value="' + esc(rec.start) + '"> ~ <input type="time" id="pg-en" value="' + esc(rec.end) + '"></div></td><th>인원</th><td><input type="number" min="0" inputmode="numeric" id="pg-cnt" value="' + esc(rec.count) + '"></td></tr>' +
-      '<tr><th>프로그램</th><td><select id="pg-pn">' + opts + '</select></td><td colspan="4" class="l"><textarea rows="7" id="pg-ct" placeholder="프로그램 내용">' + esc(rec.content) + '</textarea></td></tr>' +
+      '<tr><th>프로그램</th><td colspan="5" class="l"><select id="pg-pn">' + opts + '</select></td></tr>' +
+      '<tr><th>프로그램 내용</th><td colspan="5" class="l"><textarea rows="7" id="pg-ct" placeholder="프로그램 내용">' + esc(rec.content) + '</textarea></td></tr>' +
       '<tr><th>특이사항</th><td colspan="5" class="l"><textarea rows="4" id="pg-nt">' + esc(rec.note) + '</textarea></td></tr>' +
       '</tbody></table></div>';
     return h;
