@@ -417,7 +417,14 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .ntrow select { flex-basis: 5.2em; width: 5.2em; font-size: 0.7rem; }
   .ftable.hc { min-width: 0; }
   .ftable.sch th { width: 80px; }
-  .ftable.pgt th { width: 60px; }
+  .ftable.pgt, .ftable.pgt tbody, .ftable.pgt tr { display: block; width: 100%; }
+  .ftable.pgt tr { display: grid; grid-template-columns: 74px minmax(0, 1fr); }
+  .ftable.pgt th, .ftable.pgt td { display: flex; align-items: center; width: auto !important; min-height: 40px; }
+  .ftable.pgt th { justify-content: center; background: var(--soft); }
+  .ftable.pgt td { justify-content: flex-start; text-align: left; }
+  .ftable.pgt td input, .ftable.pgt td select, .ftable.pgt td textarea { text-align: left; font-size: 0.9rem; padding: 6px 8px; }
+  .ftable.pgt .tm { width: 100%; justify-content: flex-start; flex-wrap: nowrap; }
+  .ftable.pgt td input[type=time] { flex: 1 1 0; min-width: 0; font-size: 0.84rem; padding: 5px 4px; }
   .searchbar { padding: 10px; gap: 8px 10px; }
   .searchbar input[type=text], .searchbar select { width: 120px; }
   .ftable.hc th.diag { height: 28px; }
@@ -2174,7 +2181,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   var fitTimer = 0;
   function fitTables(off) {
     var mob = !off && window.innerWidth <= 900;
-    var list = Array.prototype.slice.call(document.querySelectorAll('#app-wrap .tablewrap table, #app-wrap #v-sum table'));
+    var list = Array.prototype.slice.call(document.querySelectorAll('#app-wrap .tablewrap table:not(.pgt), #app-wrap #v-sum table'));
     list.forEach(function (t) { t.style.zoom = ''; t.style.width = ''; });
     if (!mob) return;
     list.forEach(function (t) {
